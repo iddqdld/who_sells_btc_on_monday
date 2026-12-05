@@ -14,8 +14,75 @@
 <b>(root):</b><ul>
 <li><a href="pages/readme.html">who_sells_btc_on_monday</a></li>
 </ul>
+<b>tests:</b><ul>
+<li><a href="pages/tests-fixtures-defillama_eth.html">defillama_eth.md</a></li>
+<li><a href="pages/tests-fixtures-farside_btc.html">farside_btc.md</a></li>
+<li><a href="pages/tests-fixtures-farside_eth.html">farside_eth.md</a></li>
+</ul>
 </nav>
 <p>Code map parsed from the working tree. Names starting with <code>_</code> are private and skipped.</p>
+<h2>(root)</h2>
+<section>
+<h3><code>cli.py</code></h3>
+<p class="purpose">Print the Monday flow table. </p>
+<ul>
+<li><code>def main</code></li>
+</ul>
+</section>
+<section>
+<h3><code>data.py</code></h3>
+<p class="purpose">Curated rules that no feed publishes: covenants, policies, fund leverage, events. </p>
+<ul>
+<li><code>class LeveragedEtf</code></li>
+<li><code>class Loan</code></li>
+<li><code>class Policy</code></li>
+<li><code>class Event</code></li>
+</ul>
+</section>
+<section>
+<h3><code>model.py</code></h3>
+<p class="purpose">Pure flow engine. </p>
+<ul>
+<li><code>def letf_rebalance_usd</code> — Daily rebalance trade of a leveraged fund (Barbon et al., eq. </li>
+<li><code>def loan_status</code></li>
+<li><code>class FlowFit</code></li>
+<li><code>def fit_flow_model</code></li>
+<li><code>def predict_flow</code></li>
+<li><code>def strategy_mnav</code></li>
+<li><code>class Scenario</code></li>
+<li><code>def default_scenario</code></li>
+<li><code>def monday_flows</code></li>
+<li><code>def totals</code></li>
+<li><code>def ladder</code></li>
+<li><code>def loan_ladder</code></li>
+<li><code>def upcoming_events</code></li>
+</ul>
+</section>
+<section>
+<h3><code>sources.py</code></h3>
+<p class="purpose">Network fetch layer: cached getters, pure parsers, and the Snapshot loader.</p>
+<ul>
+<li><code>def cached_text</code> — Return (text, fetched_at_iso, stale). </li>
+<li><code>def firecrawl_markdown</code></li>
+<li><code>def parse_farside</code> — Farside flow table (US$m) → DataFrame indexed by date, one column per ticker plus Total.</li>
+<li><code>def parse_defillama</code> — DefiLlama ETH treasuries table → company, ticker, eth_held, mnav, as_of.</li>
+<li><code>def spot_prices</code></li>
+<li><code>def daily_closes</code></li>
+<li><code>def hourly_prices</code></li>
+<li><code>def strategy_kpis</code></li>
+<li><code>def nasdaq_price</code></li>
+<li><code>def nasdaq_market_cap</code></li>
+<li><code>def btc_treasuries</code></li>
+<li><code>def eth_treasuries</code></li>
+<li><code>def etf_flows</code></li>
+<li><code>def eth_exit_queue</code></li>
+<li><code>def recent_8k</code></li>
+<li><code>def last_us_close</code> — Last weekday 16:00 America/New_York strictly before now (holidays ignored).</li>
+<li><code>def price_at</code></li>
+<li><code>class Snapshot</code></li>
+<li><code>def load_snapshot</code></li>
+</ul>
+</section>
 <h2>scripts</h2>
 <section>
 <h3><code>scripts/gen_docs.py</code></h3>
@@ -66,5 +133,24 @@
 <li><code>fn listening</code> — Exit 0 when a socket already listens on the port.</li>
 </ul>
 </section>
-<footer>Source: <code>generated code map</code> &middot; generated <span class="gen">2026-12-05 12:22 UTC</span></footer>
+<h2>tests</h2>
+<section>
+<h3><code>tests/test_model.py</code></h3>
+<ul>
+<li><code>def test_letf_rebalance_values</code></li>
+<li><code>def test_letf_rebalance_reaches_target</code></li>
+<li><code>def test_loan_status</code></li>
+<li><code>def test_fit_flow_model_recovers_coefficients</code></li>
+<li><code>def test_strategy_mnav</code></li>
+</ul>
+</section>
+<section>
+<h3><code>tests/test_sources.py</code></h3>
+<ul>
+<li><code>def test_farside_btc</code></li>
+<li><code>def test_farside_eth_skips_fee_and_seed</code></li>
+<li><code>def test_defillama</code></li>
+</ul>
+</section>
+<footer>Source: <code>generated code map</code> &middot; generated <span class="gen">2026-12-05 12:55 UTC</span></footer>
 </html>
