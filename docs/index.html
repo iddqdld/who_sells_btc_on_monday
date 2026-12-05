@@ -14,6 +14,9 @@
 <b>(root):</b><ul>
 <li><a href="pages/readme.html">who_sells_btc_on_monday</a></li>
 </ul>
+<b>docs:</b><ul>
+<li><a href="pages/docs-research-rules.html">Rules of conduct: who must sell BTC and ETH on Monday 2026-12-07</a></li>
+</ul>
 <b>tests:</b><ul>
 <li><a href="pages/tests-fixtures-defillama_eth.html">defillama_eth.md</a></li>
 <li><a href="pages/tests-fixtures-farside_btc.html">farside_btc.md</a></li>
@@ -21,17 +24,24 @@
 </ul>
 </nav>
 <h2>who_sells_btc_on_monday</h2>
-<p>Measures the rule-driven BTC and ETH sell flow from Strategy (MSTR), other treasury companies (DATs, miners) and ETFs, in three tiers: <code>forced</code>, <code>policy</code>, <code>estimated</code>.</p>
-<h3>Run</h3>
-<pre><code>uv venv .venv
-uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python cli.py              # Monday table at live prices
-.venv/bin/python cli.py --btc 40000  # scenario price
-.venv/bin/streamlit run main.py      # dashboard</code></pre>
-<h3>Environment</h3>
-<ul><li><code>FIRECRAWL_API_KEY</code>: needed for ETF flows (Farside) and ETH treasuries (DefiLlama).</li><li><code>SEC_USER_AGENT</code>: optional user agent for sec.gov requests.</li></ul>
-<p>Research tool, not investment advice.</p>
+<h3>What and why</h3>
+<p>BTC fell from $126k (Oct 2025) to about $43k (Dec 2026). This project measures the BTC and ETH sell flow that rules force or permit on the next US trading day. The sellers are Strategy (MSTR), other treasury companies (DATs) and miners, and ETFs (spot, leveraged crypto, leveraged MSTR and BMNR). For a scenario price, the engine turns each actor's rules (loan covenants, prospectus rebalancing, stated sell policies) into a flow in USD and coins.</p>
+<h3>Parts and data flow</h3>
+<pre><code>data.py (curated rules, each with source + as_of)
+sources.py (feeds, cache, parsers) -&gt; Snapshot -&gt; model.py (pure engine) -&gt; cli.py / main.py (Streamlit)</code></pre>
+<ul><li><code>data.py</code>: leveraged ETFs, loans, sell policies, events, Strategy constants.</li><li><code>sources.py</code>: CoinGecko, Strategy API, Nasdaq, tnorth, DefiLlama and Farside (Firecrawl), ethwatch, SEC EDGAR. Responses are cached in <code>.cache/</code>.</li><li><code>model.py</code>: LETF rebalance, loan status, ETF flow regression, Strategy mNAV trigger, policy triggers, price ladder.</li></ul>
+<h3>Contracts</h3>
+<ul><li><code>flow_usd &lt; 0</code> is selling. <code>flow_coins</code> is NaN for MSTR and BMNR rows (USD of stock).</li><li>Three tiers: <code>forced</code> (contract or prospectus), <code>policy</code> (stated company rule), <code>estimated</code> (statistics or an assumed covenant).</li><li>Every curated number has a <code>source</code> and an <code>as_of</code>. A number that the primary source does not show is <code>None</code>.</li><li><code>load_snapshot()</code> never raises. Each failed source becomes a status row.</li></ul>
+<h3>Commands</h3>
+<pre><code>uv venv .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python cli.py --btc 40000
+.venv/bin/streamlit run main.py
+.venv/bin/python -m pytest -q</code></pre>
+<h3>Current state</h3>
+<ul><li>13 unit tests pass (engine and parsers).</li><li>The CLI and the dashboard run on live data.</li><li>ETF flow estimates and ETH holders need <code>FIRECRAWL_API_KEY</code>. Without it, these rows show the error and a zero flow.</li><li>Several covenants are not disclosed. See the open gaps in the research record.</li></ul>
+<h3>How to read this site</h3>
+<ul><li><a href="pages/docs-research-rules.html">Research record</a>: the rules, numbers and sources.</li><li>Code map: each module and its public API.</li><li>Commit history: what each commit changed.</li></ul>
 <h2>Newest commits</h2>
-<ul><li>2026-12-05 12:56 UTC — <a href="commits/5046cd1.html"><code>5046cd1</code></a> streamlit dashboard</li><li>2026-12-05 12:55 UTC — <a href="commits/7aed9ce.html"><code>7aed9ce</code></a> docs c46eba3</li><li>2026-12-05 12:55 UTC — <a href="commits/c46eba3.html"><code>c46eba3</code></a> flow engine and cli</li><li>2026-12-05 12:22 UTC — <a href="commits/53cab82.html"><code>53cab82</code></a> docs 73bb1f9</li><li>2026-12-05 12:22 UTC — <a href="commits/73bb1f9.html"><code>73bb1f9</code></a> project scaffold</li></ul>
-<footer>Source: <code>README.md</code> &middot; generated <span class="gen">2026-12-05 12:56 UTC</span></footer>
+<ul><li>2026-12-05 12:57 UTC — <a href="commits/c77ae5a.html"><code>c77ae5a</code></a> research notes and docs</li><li>2026-12-05 12:56 UTC — <a href="commits/cec4f35.html"><code>cec4f35</code></a> docs 5046cd1</li><li>2026-12-05 12:56 UTC — <a href="commits/5046cd1.html"><code>5046cd1</code></a> streamlit dashboard</li><li>2026-12-05 12:55 UTC — <a href="commits/7aed9ce.html"><code>7aed9ce</code></a> docs c46eba3</li><li>2026-12-05 12:55 UTC — <a href="commits/c46eba3.html"><code>c46eba3</code></a> flow engine and cli</li></ul>
+<footer>Source: <code>docs/overview.md</code> &middot; generated <span class="gen">2026-12-05 12:57 UTC</span></footer>
 </html>
