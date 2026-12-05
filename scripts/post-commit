@@ -1,0 +1,43 @@
+#!/bin/sh
+# Regenerate the HTML documentation site after each commit.
+# Skips a commit whose subject starts with "docs", so the docs commit cannot loop,
+# and also skips a commit that changed nothing but generated pages.
+
+subject=$(git log -1 --pretty=%s)
+case "$subject" in
+  docs*) exit 0 ;;
+esac
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+generated="docs/index.html docs/modules.html docs/pages docs/commits"
+changed=$(git show --name-only --format= HEAD) || exit 0
+if [ -n "$changed" ]; then
+  outside=$(printf '%s\n' "$changed" | while read -r path; do
+    case "$path" in
+      docs/index.html | docs/modules.html | docs/pages/* | docs/commits/*) ;;
+      *) printf '%s\n' "$path" ;;
+    esac
+  done)
+  [ -z "$outside" ] && exit 0
+fi
+
+command -v python3 >/dev/null 2>&1 || { printf 'post-commit: python3 not found\n' >&2; exit 0; }
+# Capture stderr only: gen_docs.py prints the pages it wrote on stdout.
+report=$(python3 scripts/gen_docs.py 2>&1 >/dev/null) || {
+  printf 'post-commit: gen_docs.py failed\n%s\n' "$report" >&2
+  exit 0
+}
+
+# git add fails on a path that does not exist yet, so keep only the present ones.
+present=""
+for path in $generated; do
+  if [ -e "$path" ]; then
+    present="$present $path"
+  fi
+done
+
+if [ -n "$present" ] && [ -n "$(git status --porcelain -- $present)" ]; then
+  git add $present
+  git commit -q --no-verify -m "docs $(git rev-parse --short=7 HEAD)" || true
+fi
