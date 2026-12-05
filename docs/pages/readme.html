@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>who_sells_btc_on_monday</title>
+<style>:root{color-scheme:light dark}body{max-width:62rem;margin:0 auto;padding:1rem;font:16px/1.55 system-ui,sans-serif}nav{font-size:.9rem;border-bottom:1px solid #888;padding-bottom:.5rem;margin-bottom:1rem}nav b{margin-right:.35rem}nav ul{margin:.2rem 0;padding-left:1.3rem}nav li{display:inline;margin-right:.6rem}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}pre{overflow:auto;background:#8882;padding:.6rem;border-radius:.3rem}table{border-collapse:collapse;margin:.5rem 0}th,td{border:1px solid #888;padding:.2rem .55rem;text-align:left;vertical-align:top}.purpose{font-style:italic}blockquote{margin:.5rem 0;padding-left:.8rem;border-left:3px solid #888}footer{margin-top:2rem;border-top:1px solid #888;padding-top:.5rem;font-size:.85rem;color:#777}details{margin:.25rem 0}summary{cursor:pointer;font-weight:600}hr{border:0;border-top:1px solid #888}</style>
+<h1>who_sells_btc_on_monday</h1>
+<nav><b>Site:</b>
+<a href="../index.html">Overview</a>
+| <a href="../modules.html">Code map</a>
+| <a href="../commits/index.html">Commits</a>
+</nav>
+<nav>
+<b>(root):</b><ul>
+<li><a href="../pages/readme.html">who_sells_btc_on_monday</a></li>
+</ul>
+</nav>
+<h2>who_sells_btc_on_monday</h2>
+<p>Measures the rule-driven BTC and ETH sell flow from Strategy (MSTR), other treasury companies (DATs, miners) and ETFs, in three tiers: <code>forced</code>, <code>policy</code>, <code>estimated</code>.</p>
+<h3>Run</h3>
+<pre><code>uv venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python cli.py              # Monday table at live prices
+.venv/bin/python cli.py --btc 40000  # scenario price
+.venv/bin/streamlit run main.py      # dashboard</code></pre>
+<h3>Environment</h3>
+<ul><li><code>FIRECRAWL_API_KEY</code>: needed for ETF flows (Farside) and ETH treasuries (DefiLlama).</li><li><code>SEC_USER_AGENT</code>: optional user agent for sec.gov requests.</li></ul>
+<p>Research tool, not investment advice.</p>
+<footer>Source: <code>README.md</code> &middot; generated <span class="gen">2026-12-05 12:22 UTC</span></footer>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code map</title>
+<style>:root{color-scheme:light dark}body{max-width:62rem;margin:0 auto;padding:1rem;font:16px/1.55 system-ui,sans-serif}nav{font-size:.9rem;border-bottom:1px solid #888;padding-bottom:.5rem;margin-bottom:1rem}nav b{margin-right:.35rem}nav ul{margin:.2rem 0;padding-left:1.3rem}nav li{display:inline;margin-right:.6rem}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}pre{overflow:auto;background:#8882;padding:.6rem;border-radius:.3rem}table{border-collapse:collapse;margin:.5rem 0}th,td{border:1px solid #888;padding:.2rem .55rem;text-align:left;vertical-align:top}.purpose{font-style:italic}blockquote{margin:.5rem 0;padding-left:.8rem;border-left:3px solid #888}footer{margin-top:2rem;border-top:1px solid #888;padding-top:.5rem;font-size:.85rem;color:#777}details{margin:.25rem 0}summary{cursor:pointer;font-weight:600}hr{border:0;border-top:1px solid #888}</style>
+<h1>Code map</h1>
+<nav><b>Site:</b>
+<a href="index.html">Overview</a>
+| <a href="modules.html">Code map</a>
+| <a href="commits/index.html">Commits</a>
+</nav>
+<nav>
+<b>(root):</b><ul>
+<li><a href="pages/readme.html">who_sells_btc_on_monday</a></li>
+</ul>
+</nav>
+<p>Code map parsed from the working tree. Names starting with <code>_</code> are private and skipped.</p>
+<h2>scripts</h2>
+<section>
+<h3><code>scripts/gen_docs.py</code></h3>
+<p class="purpose">Generate a static documentation site for this repository under docs/. </p>
+<ul>
+<li><code>def git</code> — Run git in the repository and return stdout as text.</li>
+<li><code>def find_root</code></li>
+<li><code>def read_text</code></li>
+<li><code>def rel_posix</code></li>
+<li><code>def walk_files</code> — Yield (rel_posix, abspath) for every non-hidden file.</li>
+<li><code>def ignored_paths</code></li>
+<li><code>def slugify</code></li>
+<li><code>def first_sentence</code></li>
+<li><code>def inline</code></li>
+<li><code>def split_row</code></li>
+<li><code>def is_sep_row</code></li>
+<li><code>def parse_list</code> — Parse a list block into a tree of items; return (items, next_index).</li>
+<li><code>def render_items</code></li>
+<li><code>def render_table</code></li>
+<li><code>def render_md</code></li>
+<li><code>def first_heading</code></li>
+<li><code>def make_rewrite</code></li>
+<li><code>def page</code></li>
+<li><code>def stable</code></li>
+<li><code>def py_module_doc</code></li>
+<li><code>def docstring_after</code></li>
+<li><code>def parse_py</code></li>
+<li><code>def parse_rs</code></li>
+<li><code>def comment_header</code></li>
+<li><code>def parse_sh</code></li>
+<li><code>def parse_mjs</code></li>
+<li><code>def parse_inline_js</code></li>
+<li><code>def module_files</code></li>
+<li><code>def module_entry</code></li>
+<li><code>def build_modules_content</code></li>
+<li><code>def commit_list</code></li>
+<li><code>def utc_date</code></li>
+<li><code>def commit_stats</code></li>
+<li><code>def build_commit_page</code></li>
+<li><code>def build_commits</code></li>
+<li><code>def main</code></li>
+</ul>
+</section>
+<section>
+<h3><code>scripts/open-docs.sh</code></h3>
+<p class="purpose">Serve the generated documentation on localhost and open it in the Windows browser, over the WSL2 localhost forward. </p>
+<ul>
+<li><code>fn listening</code> — Exit 0 when a socket already listens on the port.</li>
+</ul>
+</section>
+<footer>Source: <code>generated code map</code> &middot; generated <span class="gen">2026-12-05 12:22 UTC</span></footer>
+</html>
